@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>live-code-review</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+  <body>
+    <main>
+      <header class="topbar">
+        <div><span class="mark"></span><strong>live-code-review</strong></div>
+        <div class="voice-status"><span id="status-dot" data-status="idle"></span><span id="status-label">Voice offline</span></div>
+      </header>
+
+      <section id="setup" class="setup">
+        <span class="eyebrow">LIVE PR REVIEW</span>
+        <h1>Review code together.</h1>
+        <p>Load a public GitHub pull request, browse its diff, and talk through it with GPT-Live.</p>
+        <form id="pr-form">
+          <label for="pr-url">Pull request URL</label>
+          <div class="input-row">
+            <input id="pr-url" type="url" required spellcheck="false" autocomplete="off" placeholder="https://github.com/owner/repository/pull/123" />
+            <button id="load" type="submit">Load review</button>
+          </div>
+          <p id="setup-error" class="error" role="alert"></p>
+        </form>
+        <div class="requirements"><span>Public repositories</span><span>GitHub CLI</span><span>Base branch checkout</span></div>
+      </section>
+
+      <section id="workspace" class="workspace" hidden>
+        <aside class="sidebar">
+          <div class="pr-heading">
+            <span id="repo-name" class="eyebrow"></span>
+            <h2 id="pr-title"></h2>
+            <p id="pr-meta"></p>
+          </div>
+          <div class="stats"><span id="additions"></span><span id="deletions"></span><span id="file-count"></span></div>
+          <div class="voice-card">
+            <div class="orb"><i></i><i></i><i></i><span id="voice-dot" data-status="idle"></span></div>
+            <strong id="voice-title">Ready to review</strong>
+            <small id="detail">Start voice, then ask about the visible code.</small>
+            <button id="connect" type="button">Start voice</button>
+          </div>
+          <section class="delegations" aria-label="Outstanding delegations">
+            <div class="section-heading"><span>PENDING</span><small id="pending-count">0</small></div>
+            <div id="pending-list" class="pending-list" aria-live="polite">
+              <p class="pending-empty">No outstanding calls.</p>
+            </div>
+          </section>
+          <div class="event-heading"><div><span>LIVE EVENTS</span><small id="log-path">Writing JSONL log…</small></div><button id="clear-events" type="button">Clear UI</button></div>
+          <div id="event-log" class="event-log" aria-live="polite">
+            <p class="event-empty">Start voice to see API activity.</p>
+          </div>
+          <footer>
+            <button id="back" type="button">Change PR</button>
+            <span>Model</span><code id="model">—</code>
+          </footer>
+        </aside>
+        <div class="browser-shell">
+          <div class="browser-bar">
+            <div class="traffic"><i></i><i></i><i></i></div>
+            <span id="browser-url"></span>
+            <span id="context-status">Context ready</span>
+          </div>
+          <div id="browser-frame" class="browser-frame">
+            <div class="browser-loading">Loading GitHub…</div>
+          </div>
+        </div>
+      </section>
+      <audio id="remote-audio" autoplay></audio>
+    </main>
+  </body>
+</html>
